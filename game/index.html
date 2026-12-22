@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sunset Grand Prix — a tiny kart racer</title>
+<meta name="description" content="Sunset Grand Prix: a complete pseudo-3D kart racer in plain static files. Eight racers, three laps, item boxes, drift boosts, two circuits, no downloads.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="stage">
+  <canvas id="game" width="1280" height="720" aria-label="Sunset Grand Prix kart racing game"></canvas>
+  <div id="touch" aria-hidden="true">
+    <div class="cluster left">
+      <button data-key="left" aria-label="Steer left">◀</button>
+      <button data-key="right" aria-label="Steer right">▶</button>
+    </div>
+    <div class="cluster right">
+      <button data-key="item" aria-label="Use item">★</button>
+      <button data-key="down" aria-label="Brake">▼</button>
+      <button data-key="up" class="gas" aria-label="Accelerate">▲</button>
+    </div>
+  </div>
+  <p id="fallback">Sunset Grand Prix needs JavaScript and a canvas. Arrow keys or WASD drive, Space uses your item, Shift drifts.</p>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

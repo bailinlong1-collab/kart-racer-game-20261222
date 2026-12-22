@@ -1,0 +1,26 @@
+/* Sunset Grand Prix — the page is a frame; the game is one canvas. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; height: 100%; background: #14081f; }
+body {
+  display: grid; place-items: center; min-height: 100vh; overflow: hidden;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #fff7ea;
+  background:
+    radial-gradient(120% 90% at 50% 0%, #3b1155 0%, #1c0a33 55%, #0d0418 100%);
+}
+#stage { position: relative; width: min(100vw, calc(100vh * 16 / 9)); aspect-ratio: 16 / 9; }
+canvas#game {
+  display: block; width: 100%; height: 100%; border-radius: 10px;
+  box-shadow: 0 24px 80px rgba(0,0,0,.65), 0 0 0 1px rgba(255,183,120,.25);
+  background: #2a0f45; touch-action: none;
+}
+#fallback { position: absolute; inset: auto 12px 8px 12px; margin: 0; font-size: 13px; opacity: .0; pointer-events: none; }
+#touch { position: absolute; inset: auto 0 0 0; display: none; justify-content: space-between; padding: 0 14px 14px; pointer-events: none; }
+#touch .cluster { display: flex; gap: 10px; pointer-events: auto; }
+#touch button {
+  width: 64px; height: 64px; border-radius: 50%; border: 2px solid rgba(255,255,255,.55);
+  background: rgba(20,8,40,.45); color: #fff; font-size: 24px; cursor: pointer;
+  -webkit-tap-highlight-color: transparent; user-select: none;
+}
+#touch button.gas { background: rgba(255,122,61,.55); }
+#touch button:active { background: rgba(255,210,120,.7); color: #33124d; }
+@media (pointer: coarse) { #touch { display: flex; } }
